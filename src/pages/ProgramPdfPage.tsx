@@ -31,6 +31,7 @@ export const ProgramPdfPage: React.FC = () => {
           scale: 2,
           useCORS: true,
           scrollY: 0,
+          windowWidth: 1024,
         },
         jsPDF: {unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const},
         pagebreak: {mode: ['avoid-all', 'css', 'legacy'], avoid: ['.workout-section']},
@@ -142,25 +143,26 @@ export const ProgramPdfPage: React.FC = () => {
         </div>
 
         {/* Printable / PDF Container */}
+        <div className="w-full overflow-x-auto flex justify-start md:justify-center pb-4">
         <div
             ref={pdfRef}
             id="pdf-content"
             dir="rtl"
-            className="w-full max-w-[800px] bg-white rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] px-6 md:px-8 py-7 relative"
+            className="w-[800px] min-w-[800px] bg-white rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] px-8 py-7 relative shrink-0"
             style={{
               fontFamily: "'Vazirmatn', sans-serif",
               letterSpacing: '0px',
               wordSpacing: 'normal',
             }}
         >
-          <header className="text-center text-[#2c3e50] text-3xl md:text-4xl font-extrabold mb-6">
+          <header className="text-center text-[#2c3e50] text-4xl font-extrabold mb-6">
             {data.programTitle}
           </header>
 
-          <div className="flex flex-col md:flex-row items-stretch gap-3 mb-5">
-            <div className="md:w-[68%] flex flex-col justify-between">
+          <div className="flex flex-row items-stretch gap-3 mb-5">
+            <div className="w-[68%] flex flex-col justify-between">
               <div
-                  className="border border-[#284f9b] rounded-[8px] px-4 py-5 grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-4 text-[14px] text-[#555]">
+                  className="border border-[#284f9b] rounded-[8px] px-4 py-5 grid grid-cols-2 gap-y-4 gap-x-4 text-[14px] text-[#555]">
                 <div className="flex items-center justify-start gap-2">
                   <span className="font-medium text-black">نام مربی:</span>
                   <span className="font-semibold text-black">{data.coachName}</span>
@@ -180,7 +182,7 @@ export const ProgramPdfPage: React.FC = () => {
                   <span className="font-semibold text-black">{data.programPriorities}</span>
                 </div>
                 {data.athleteName && (
-                    <div className="flex items-center justify-start gap-2 sm:col-span-2">
+                    <div className="flex items-center justify-start gap-2 col-span-2">
                       <span className="font-medium text-black">ورزشکار:</span>
                       <span className="font-semibold text-black">{data.athleteName}</span>
                     </div>
@@ -208,7 +210,7 @@ export const ProgramPdfPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="md:w-[32%] flex flex-col">
+            <div className="w-[32%] flex flex-col">
               <div
                   className="bg-[#3870dc] text-white px-4 h-9 rounded-[10px] text-xs font-semibold flex items-center justify-center leading-none mb-2">
                 دریافت برنامه: {data.startDate}
@@ -303,6 +305,7 @@ export const ProgramPdfPage: React.FC = () => {
           <footer className="mt-8 pt-4 border-t border-gray-100 text-center text-xs text-gray-400">
             قدرت گرفته از دستیار بدنسازی چارسِت (chaarset.ir)
           </footer>
+        </div>
         </div>
       </div>
   );
