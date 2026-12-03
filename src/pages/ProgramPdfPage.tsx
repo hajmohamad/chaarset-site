@@ -30,11 +30,13 @@ export const ProgramPdfPage: React.FC = () => {
         html2canvas: {
           scale: 2,
           useCORS: true,
+          scrollX: 0,
           scrollY: 0,
           windowWidth: 1024,
+          width: 740,
         },
         jsPDF: {unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const},
-        pagebreak: {mode: ['avoid-all', 'css', 'legacy'], avoid: ['.workout-section']},
+        pagebreak: {mode: ['css', 'legacy'], avoid: ['.workout-section']},
       };
 
       await html2pdf().set(options).from(element).save();
@@ -148,7 +150,7 @@ export const ProgramPdfPage: React.FC = () => {
             ref={pdfRef}
             id="pdf-content"
             dir="rtl"
-            className="w-[800px] min-w-[800px] bg-white rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] px-8 py-7 relative shrink-0"
+            className="w-[740px] min-w-[740px] bg-white rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] px-6 py-6 relative shrink-0"
             style={{
               fontFamily: "'Vazirmatn', sans-serif",
               letterSpacing: '0px',
