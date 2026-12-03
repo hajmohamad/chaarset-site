@@ -1,11 +1,12 @@
 services:
   frontend:
+    image: chaarset-site-${ENV_NAME:-staging}:latest
     build:
       context: .
       dockerfile: Dockerfile
       args:
         BUILD_MODE: ${BUILD_MODE:-staging}
-    container_name: chaarset-frontend-${ENV_NAME:-staging}
+    container_name: chaarset-site-${ENV_NAME:-staging}
     restart: unless-stopped
     ports:
       - "127.0.0.1:${HOST_PORT:-3001}:80"
