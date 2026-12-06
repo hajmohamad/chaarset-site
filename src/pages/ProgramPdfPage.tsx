@@ -195,7 +195,7 @@ export const ProgramPdfPage: React.FC = () => {
 
   return (
       <div
-          className="min-h-screen bg-[#f8f9fa] text-[#333] py-8 px-4 flex flex-col items-center"
+          className="min-h-screen bg-[#f8f9fa] text-[#333] py-6 sm:py-8 px-2 sm:px-4 flex flex-col items-center"
           style={{fontFamily: "'Vazirmatn', sans-serif"}}
       >
         {/* هنگام چاپ، scale نمایش حذف شود */}

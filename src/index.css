@@ -182,3 +182,8 @@ body {
 .swiper-wrapper {
   display: flex;
 }
+
+.services-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}

@@ -7,6 +7,7 @@ import 'swiper/css/pagination';
 
 import { CoachHeader } from '../components/CoachHeader';
 import { CoachFooter } from '../components/CoachFooter';
+import { SadIcon, HappyIcon } from '../components/StatusIcons';
 import { fetchCoachDetail } from '../services/api';
 import type { CoachDetail } from '../types';
 
@@ -120,17 +121,17 @@ export const CoachLandingPage: React.FC = () => {
               >
                 {coach.athleteChanges.map((change, idx) => (
                   <SwiperSlide key={idx} className="min-h-72">
-                    <div className="flex lg:flex-row flex-col items-center justify-start lg:gap-14 max-w-[61rem] h-full gap-3 mx-auto">
-                      <div className="w-80 h-80 overflow-hidden rounded-2xl flex-shrink-0 bg-gray-100">
+                    <div className="flex lg:flex-row flex-col items-center justify-center lg:gap-14 max-w-[61rem] w-full h-full gap-5 mx-auto">
+                      <div className="w-full max-w-[280px] sm:max-w-[320px] aspect-square overflow-hidden rounded-2xl flex-shrink-0 bg-gray-100">
                         <img
                           src={change.photoUrl}
                           alt={change.title}
                           className="w-full h-full object-cover object-center block"
                         />
                       </div>
-                      <div className="flex flex-col text-center lg:text-start gap-5">
-                        <p className="text-3xl font-bold">{change.title}</p>
-                        <p className="text-lg text-[#3D3D42]">{change.description}</p>
+                      <div className="flex-1 flex flex-col text-center lg:text-start gap-4 w-full">
+                        <p className="text-2xl sm:text-3xl font-bold">{change.title}</p>
+                        <p className="text-base sm:text-lg text-[#3D3D42] leading-relaxed">{change.description}</p>
                       </div>
                     </div>
                   </SwiperSlide>
@@ -174,29 +175,25 @@ export const CoachLandingPage: React.FC = () => {
         <section id="section4" className="section4 flex flex-col justify-center lg:px-20 gap-10 scroll-mt-32">
           <p className="text-3xl text-black font-bold text-center">ما چطوری کمکت میکنیم؟</p>
 
-          <div className="flex lg:flex-row flex-col gap-10 w-full justify-center items-center">
-            <div className="bg-[#F2F2F2] text-[#262626] flex flex-col items-center md:min-w-[28rem] rounded-3xl p-5 gap-3">
+          <div className="flex lg:flex-row flex-col gap-10 w-full justify-center items-stretch lg:items-center">
+            <div className="bg-[#F2F2F2] text-[#262626] flex flex-col items-center w-full max-w-[28rem] md:min-w-[28rem] mx-auto lg:mx-0 rounded-3xl p-5 gap-3">
               <p className="text-2xl text-center text-[#1F1F1F]">وقتی تنهایی</p>
               {ALONE_ITEMS.map((text, idx) => (
                 <div key={idx} className="flex flex-row gap-3 p-2 px-3 w-full bg-white rounded-full items-center">
-                  <span className="w-7 h-7 rounded-full bg-[#FF8A70]/20 text-[#FF8A70] flex items-center justify-center font-bold shrink-0">
-                    ✕
-                  </span>
+                  <SadIcon />
                   <p>{text}</p>
                 </div>
               ))}
             </div>
 
-            <div className="bg-[#0A0A0A] text-white flex flex-col items-center md:min-w-[28rem] rounded-3xl p-5 gap-3">
+            <div className="bg-[#0A0A0A] text-white flex flex-col items-center w-full max-w-[28rem] md:min-w-[28rem] mx-auto lg:mx-0 rounded-3xl p-5 gap-3">
               <p className="text-2xl text-center">وقتی ما کنارتیم</p>
               {TOGETHER_ITEMS.map((text, idx) => (
                 <div
                   key={idx}
                   className="flex flex-row gap-3 p-2 px-3 w-full bg-white bg-opacity-10 rounded-full items-center"
                 >
-                  <span className="w-7 h-7 rounded-full bg-[#9CCC50]/20 text-[#9CCC50] flex items-center justify-center font-bold shrink-0">
-                    ✓
-                  </span>
+                  <HappyIcon />
                   <p>{text}</p>
                 </div>
               ))}
@@ -274,6 +271,7 @@ export const CoachLandingPage: React.FC = () => {
             <Swiper
               modules={[Pagination]}
               pagination={{ clickable: true }}
+              centerInsufficientSlides={true}
               spaceBetween={20}
               slidesPerView={1}
               breakpoints={{
@@ -283,11 +281,11 @@ export const CoachLandingPage: React.FC = () => {
               className="services-swiper pb-12"
             >
               {coach.services.map((service) => (
-                <SwiperSlide key={service.id} className="min-h-72 h-72">
-                  <div className="flex flex-col justify-between rounded-3xl shadow-md bg-[#F9FAFB] border border-[#E5E7EB] h-full overflow-hidden p-6 text-center">
+                <SwiperSlide key={service.id}>
+                  <div className="flex flex-col justify-between rounded-3xl shadow-md bg-[#F9FAFB] border border-[#E5E7EB] w-full min-h-[300px] p-6 text-center gap-6">
                     <div className="flex flex-col gap-3">
                       <p className="font-bold text-xl text-[#1F1F1F]">{service.title}</p>
-                      <p className="text-sm text-[#464749]">{service.description}</p>
+                      <p className="text-sm text-[#464749] leading-relaxed">{service.description}</p>
                     </div>
 
                     <div className="flex flex-col gap-3">
@@ -322,10 +320,20 @@ export const CoachLandingPage: React.FC = () => {
                 href={`https://wa.me/98${coach.socialMediaLinks.whatsApp.slice(1)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-row justify-between items-center border border-[#39AE41] bg-[#39AE41] bg-opacity-10 px-5 py-2.5 sm:w-96 w-full rounded-xl"
+                className="flex flex-row justify-between items-center border border-[#39AE41] bg-[#39AE41] bg-opacity-10 px-5 py-2.5 sm:w-96 w-full rounded-xl hover:bg-opacity-20 transition"
               >
-                <span className="text-lg text-[#39AE41] font-semibold">واتساپ</span>
-                <span className="text-[#39AE41]">←</span>
+                <div className="flex items-center gap-3">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M12.002 2C6.48 2 2.002 6.478 2.002 12C2.002 13.764 2.463 15.485 3.337 17.001L2 22L7.121 20.659C8.596 21.464 10.276 21.999 12.002 22C17.523 22 22.002 17.522 22.002 12C22.002 6.478 17.523 2 12.002 2ZM17.752 16.091C17.508 16.779 16.326 17.402 15.774 17.484C15.27 17.559 14.632 17.59 13.93 17.367C13.504 17.232 12.956 17.052 12.254 16.749C9.307 15.477 7.382 12.507 7.235 12.311C7.088 12.115 6.038 10.719 6.038 9.274C6.038 7.829 6.797 7.119 7.067 6.824C7.337 6.529 7.656 6.456 7.852 6.456C8.048 6.456 8.245 6.458 8.417 6.466C8.598 6.475 8.841 6.397 9.08 6.973C9.325 7.563 9.914 9.01 9.988 9.158C10.062 9.305 10.111 9.477 10.013 9.673C9.915 9.87 9.866 9.992 9.719 10.164C9.572 10.336 9.409 10.548 9.277 10.679C9.13 10.826 8.977 10.985 9.148 11.279C9.32 11.573 9.912 12.54 10.788 13.322C11.914 14.326 12.863 14.637 13.157 14.784C13.452 14.931 13.623 14.907 13.795 14.71C13.967 14.514 14.531 13.851 14.727 13.556C14.923 13.262 15.12 13.311 15.39 13.409C15.66 13.507 17.107 14.219 17.402 14.366C17.697 14.513 17.893 14.587 17.967 14.71C18.041 14.832 18.041 15.402 17.752 16.091Z"
+                      fill="#39AE41"
+                    />
+                  </svg>
+                  <span className="text-lg text-[#39AE41] font-semibold">واتساپ</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#39AE41" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </a>
             )}
 
@@ -334,10 +342,19 @@ export const CoachLandingPage: React.FC = () => {
                 href={`https://instagram.com/${coach.socialMediaLinks.instagramLink}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-row justify-between items-center border border-[#E20939] bg-opacity-10 bg-gradient-to-l from-[#E20939]/10 to-[#FCC123]/10 px-5 py-2.5 sm:w-96 w-full rounded-xl"
+                className="flex flex-row justify-between items-center border border-[#E20939] bg-opacity-10 bg-gradient-to-l from-[#E20939]/10 to-[#FCC123]/10 px-5 py-2.5 sm:w-96 w-full rounded-xl hover:from-[#E20939]/20 hover:to-[#FCC123]/20 transition"
               >
-                <span className="text-lg text-[#E20939] font-semibold">اینستاگرام</span>
-                <span className="text-[#E20939]">←</span>
+                <div className="flex items-center gap-3">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="5" stroke="#E20939" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="4" stroke="#E20939" strokeWidth="2" />
+                    <circle cx="17.5" cy="6.5" r="1.5" fill="#E20939" />
+                  </svg>
+                  <span className="text-lg text-[#E20939] font-semibold">اینستاگرام</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#E20939" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </a>
             )}
 
@@ -346,10 +363,20 @@ export const CoachLandingPage: React.FC = () => {
                 href={`https://t.me/${coach.socialMediaLinks.telegramLink}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-row justify-between items-center border border-[#4282FF] bg-[#4282FF] bg-opacity-10 px-5 py-2.5 sm:w-96 w-full rounded-xl"
+                className="flex flex-row justify-between items-center border border-[#4282FF] bg-[#4282FF] bg-opacity-10 px-5 py-2.5 sm:w-96 w-full rounded-xl hover:bg-opacity-20 transition"
               >
-                <span className="text-lg text-[#4282FF] font-semibold">تلگرام</span>
-                <span className="text-[#4282FF]">←</span>
+                <div className="flex items-center gap-3">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16.64 8.8C16.49 10.38 15.84 14.22 15.51 15.99C15.37 16.74 15.09 16.99 14.83 17.02C14.25 17.07 13.81 16.64 13.25 16.27C12.37 15.69 11.87 15.33 11.02 14.77C10.03 14.12 10.67 13.76 11.24 13.18C11.39 13.03 13.95 10.7 14 10.49C14.0069 10.4582 14.006 10.4252 13.9973 10.3938C13.9886 10.3624 13.9724 10.3337 13.95 10.31C13.89 10.26 13.81 10.28 13.74 10.29C13.65 10.31 12.25 11.24 9.52 13.08C9.12 13.35 8.76 13.49 8.44 13.48C8.08 13.47 7.4 13.28 6.89 13.11C6.26 12.91 5.77 12.8 5.81 12.45C5.83 12.27 6.08 12.09 6.55 11.9C9.47 10.63 11.41 9.79 12.38 9.39C15.16 8.23 15.73 8.03 16.11 8.03C16.19 8.03 16.38 8.05 16.5 8.15C16.6 8.23 16.63 8.34 16.64 8.42C16.63 8.48 16.65 8.66 16.64 8.8Z"
+                      fill="#4282FF"
+                    />
+                  </svg>
+                  <span className="text-lg text-[#4282FF] font-semibold">تلگرام</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#4282FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </a>
             )}
           </div>
